@@ -111,6 +111,19 @@
   .about li{padding:9px 0;border-bottom:1px solid var(--line);font-weight:300;font-size:15px}
   .skills{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 
+  /* ---------- Descargas ---------- */
+  .dl{padding:44px var(--pad) 52px;border-top:1px solid var(--line);scroll-margin-top:96px}
+  .dl .page-title{margin:0 0 18px}
+  .dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);max-width:980px}
+  .dl-item{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;
+           border:1px solid var(--line);transition:border-color .2s,background .2s}
+  .dl-item:hover{border-color:var(--ink);background:#fafafa}
+  .dl-item strong{display:block;font-weight:500;font-size:17px}
+  .dl-item small{display:block;font-weight:300;font-size:13px;color:var(--muted);margin-top:2px}
+  .dl-btn{flex:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:10px 16px;
+          background:var(--ink);color:#fff;transition:background .2s}
+  .dl-item:hover .dl-btn{background:var(--accent)}
+
   /* ---------- Pie ---------- */
   footer{padding:36px var(--pad);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;
          justify-content:space-between;gap:12px 32px;font-size:14px;font-weight:300}
@@ -137,6 +150,9 @@
     .gallery figure.half,.gallery figure.third{grid-column:span 6}
     .bar{flex-direction:column;align-items:flex-start;gap:12px}
     .skills{grid-template-columns:1fr}
+    .dl-grid{grid-template-columns:1fr}
+    nav{flex-wrap:wrap;gap:8px 16px;font-size:12px;letter-spacing:.1em}
+    nav a{white-space:nowrap}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -154,6 +170,7 @@
     <nav>
       <a href="#/" data-nav="home">Proyectos</a>
       <a href="#/sobre-mi" data-nav="about">Sobre mí</a>
+      <a href="#descargas">Descargas</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
@@ -208,6 +225,21 @@
     </div>
   </section>
 </main>
+
+<!-- Descargas: para actualizar, reemplaza los PDF de la carpeta descargas/ manteniendo los nombres -->
+<section class="dl" id="descargas">
+  <h2 class="page-title">Descargas</h2>
+  <div class="dl-grid">
+    <a class="dl-item" href="descargas/Portafolio_Luis_Felipe_Plaza_Vergara.pdf" download>
+      <span><strong>Portafolio</strong><small>PDF · 24 páginas · 2,8 MB</small></span>
+      <span class="dl-btn">Descargar ↓</span>
+    </a>
+    <a class="dl-item" href="descargas/CV_Luis_Felipe_Plaza_Vergara.pdf" download>
+      <span><strong>Currículum</strong><small>PDF · 1 página · 250 KB</small></span>
+      <span class="dl-btn">Descargar ↓</span>
+    </a>
+  </div>
+</section>
 
 <footer id="contacto">
   <div>Luis Felipe Plaza Vergara</div>
@@ -471,7 +503,7 @@ function renderProject(slug){
 
 function route(){
   const h = location.hash;
-  if (h === "#contacto") {                     // ancla al pie: mantiene la vista actual
+  if (h === "#contacto" || h === "#descargas") { // anclas: mantienen la vista actual
     if (!document.querySelector(".view.on")) views.home.classList.add("on");
     return;
   }
